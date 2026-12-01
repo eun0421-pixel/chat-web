@@ -37,3 +37,5 @@
 | 2026-12-01 | 채팅 액션(Figma 결과 화면 없음, 임시): 보고서 만들기 → `/reports/new` 플레이스홀더 · 순서 바꾸기 → 입력창에 요청 문구 채움 · 다른 그래프 제안 → 질문 전송 | [pages/03-chat.md](pages/03-chat.md) |
 | 2026-12-01 | 채팅 '답변 작성 중' 표시는 임시 디자인(점 3개 + 문구), 답변 대기 중 입력창·액션 비활성 | Figma 미정의 |
 | 2026-12-01 | 대화는 히스토리 항목별로 sessionStorage 에 보존(뒤로가기·새로고침 유지), `/chat/demo` 는 Figma 예시 질문으로 시작 | 검증 중 발견한 대화 유실 수정 |
+| 2026-12-01 | GitHub 공개 저장소 `eun0421-pixel/chat-web`, 공개용으로 Figma URL·파일 키·실제 사용자명 가림(목업 이름 '홍길동님') | 사용자 선택 |
+| 2026-12-01 | GitHub Pages 배포: Actions 워크플로(`deploy-pages.yml`), `VITE_BASE=/chat-web/` + 라우터 basename, 깊은 링크용 `404.html` 복사 | 사용자 요청. 로컬 개발은 base '/' 그대로 |
