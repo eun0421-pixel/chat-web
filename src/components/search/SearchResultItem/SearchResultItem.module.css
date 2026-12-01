@@ -1,0 +1,53 @@
+/*
+ * Figma 19:364: 높이 80, 좌우 패딩 15, gap 15, 반경 12.
+ * 텍스트 3줄(≈67px)이 80 안에서 세로 중앙 — 상하 패딩 5로 최소 높이 80 유지.
+ */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-15);
+  min-height: 80px;
+  padding: var(--spacing-scale-05) var(--spacing-scale-15);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+.item:hover {
+  border-color: var(--border-neutral-strong);
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control-full);
+  background: var(--surface-neutral-tertiary);
+  color: var(--icon-neutral-secondary);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-scale-05);
+  min-width: 0;
+  /* 한국어 단어 중간 줄바꿈 방지 (모바일 검증 결과) */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  color: var(--foreground-neutral-primary);
+  font-weight: 400;
+}
+.description {
+  color: var(--foreground-neutral-secondary);
+}
+.meta {
+  color: var(--foreground-neutral-tertiary);
+}

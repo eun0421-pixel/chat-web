@@ -1,0 +1,90 @@
+/*
+ * 섹션 간격 — Figma 20:343~20:1146 (docs/pages/02-search.md)
+ * Content top 120 / Search Bar pt 25 / Filters pt 10 / 섹션 pt 25 / 제목→내용 10
+ * Result List pt 10 gap 10 / More pt 20
+ */
+.page {
+  padding: 120px var(--spacing-scale-25) 72px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.searchBar {
+  padding-top: var(--spacing-scale-25);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  padding-top: var(--spacing-scale-10);
+}
+.resetButton {
+  margin-left: auto;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  padding-top: var(--spacing-scale-25);
+}
+
+.summary {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.count {
+  color: var(--foreground-neutral-primary);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  margin: 0;
+  padding: var(--spacing-scale-10) 0 0;
+  list-style: none;
+}
+.results[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--spacing-scale-20);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-scale-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Figma: "1  설비 온도 이상" — 순위와 키워드 사이 공백 2칸 보존 */
+.chipLabel {
+  white-space: pre;
+}
+
+@media (max-width: 1023px) {
+  .page {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 72px 16px 24px;
+  }
+}

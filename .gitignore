@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.vite
+*.tsbuildinfo
+
+# 공개 저장소 제외: Figma 원본 메인 캡처에 실제 사용자명이 포함됨 (로컬 보관)
+docs/verification/figma-01-main.png

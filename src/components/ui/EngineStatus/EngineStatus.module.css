@@ -1,0 +1,54 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-control-full);
+  flex-shrink: 0;
+}
+.connected {
+  background: var(--surface-success-primary);
+}
+.disconnected {
+  background: var(--icon-neutral-tertiary);
+}
+
+.label {
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+
+/*
+ * 재연결 버튼 (D-2) — 모양은 Figma Disconnected 그대로,
+ * 상호작용 표시만 [임시 규칙]: hover 시 라벨 밑줄·진한 색, 재연결 중 흐리게
+ */
+/* 래퍼 줄높이로 버튼이 아래로 밀리지 않도록 */
+.wrapper {
+  display: inline-flex;
+}
+
+.reconnect {
+  position: relative;
+  border-radius: var(--radius-control-full);
+}
+.reconnect:hover:not(:disabled) .label {
+  color: var(--foreground-neutral-primary);
+  text-decoration: underline;
+}
+.reconnect:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* Mobile: 라벨이 숨겨져 dot(7px)만 보이므로 터치 영역 40px 확보 */
+@media (max-width: 767px) {
+  .reconnect::after {
+    content: '';
+    position: absolute;
+    inset: -17px;
+  }
+}

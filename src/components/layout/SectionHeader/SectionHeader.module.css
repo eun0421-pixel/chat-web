@@ -1,0 +1,11 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+  min-height: 18px;
+}
+
+.title {
+  color: var(--foreground-neutral-secondary);
+}

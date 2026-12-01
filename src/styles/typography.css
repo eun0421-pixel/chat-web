@@ -1,0 +1,45 @@
+/* 텍스트 스타일 — Figma Text Styles 4종. 임의 font-size 대신 이 클래스를 쓴다. */
+.t-heading-h1 {
+  font-family: var(--font-family-base);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.t-body-medium {
+  font-family: var(--font-family-base);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.28px;
+}
+
+.t-body-small {
+  font-family: var(--font-family-base);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.t-label-small {
+  font-family: var(--font-family-base);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.t-gradient-heading,
+.t-gradient-highlight {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.t-gradient-heading {
+  background-image: var(--gradient-heading);
+}
+.t-gradient-highlight {
+  background-image: var(--gradient-highlight);
+}

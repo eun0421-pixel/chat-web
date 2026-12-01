@@ -1,0 +1,79 @@
+/* Figma: 패딩 20 20 20 25, 높이 158(최소), 반경 12 */
+.composer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+  width: 100%;
+  min-height: 158px;
+  padding: var(--spacing-scale-20) var(--spacing-scale-20) var(--spacing-scale-20)
+    var(--spacing-scale-25);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+.composer:focus-within {
+  border-color: var(--border-neutral-strong);
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+}
+
+/* 32px 높이 Scope 버튼과 첫 줄 텍스트 세로 중앙 맞춤: (32 - 21) / 2 */
+.input {
+  flex: 1;
+  min-width: 0;
+  margin: 5.5px 0 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+}
+.input::placeholder {
+  color: var(--foreground-neutral-secondary);
+}
+.input:focus-visible {
+  box-shadow: none;
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-scale-05);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+}
+
+.actions,
+.send {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+
+.counter {
+  color: var(--foreground-neutral-tertiary);
+  white-space: nowrap;
+}
+
+/* Mobile: 좌우 패딩 축소 */
+@media (max-width: 767px) {
+  .composer {
+    padding: var(--spacing-scale-15);
+  }
+}

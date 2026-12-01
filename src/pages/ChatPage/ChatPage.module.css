@@ -1,0 +1,76 @@
+/*
+ * Figma 22:865 (1440×1024)
+ * Content top 72 · Messages gap 20 · Messages → 입력창 34
+ * 입력창(158) → 면책 12 → 하단 14  ⇒ 입력창 y 822, 면책 y 992
+ * 메시지 영역만 스크롤, 입력창·면책은 하단 고정
+ */
+.page {
+  --chat-top: 72px;
+  --chat-gap-input: 34px;
+  --chat-gap-disclaimer: 12px;
+  --chat-bottom: 14px;
+
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/*
+ * 스크롤 영역은 상단 컨트롤(y 20~48) 아래 60px 부터 시작 → 스크롤 시 내용이 컨트롤과 겹치지 않음.
+ * 첫 메시지 위치는 60 + 12 = 72 로 Figma 와 동일. (검증 C-F 수정)
+ */
+.scroll {
+  --chat-scroll-top: 60px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: var(--chat-scroll-top);
+  padding: calc(var(--chat-top) - var(--chat-scroll-top)) var(--spacing-scale-25) var(--chat-gap-input);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-20);
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.empty {
+  color: var(--foreground-neutral-tertiary);
+  text-align: center;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chat-gap-disclaimer);
+  width: 100%;
+  max-width: calc(var(--content-max-width) + 2 * var(--spacing-scale-25));
+  margin: 0 auto;
+  padding: 0 var(--spacing-scale-25) var(--chat-bottom);
+}
+
+@media (max-width: 1023px) {
+  .scroll,
+  .footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* Mobile: 하단 탭바(56) 만큼 높이 축소, 좌우 16 */
+@media (max-width: 767px) {
+  .page {
+    height: calc(100dvh - 56px);
+  }
+  .scroll {
+    padding: calc(var(--chat-top) - var(--chat-scroll-top)) 16px 16px;
+  }
+  .footer {
+    padding: 0 16px 8px;
+    gap: 8px;
+  }
+}

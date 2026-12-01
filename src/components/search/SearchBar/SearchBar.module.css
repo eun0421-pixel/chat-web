@@ -1,0 +1,60 @@
+/* Figma 19:363: 높이 56, 패딩 10, gap 10, 반경 12 */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  width: 100%;
+  height: 56px;
+  padding: 0 var(--spacing-scale-10);
+  background: var(--surface-neutral-secondary);
+  border: 1.5px solid var(--foreground-primary-gradation-highlight-from);
+  border-radius: var(--radius-container-medium);
+}
+
+/* Focused: 입력 중(포커스) 또는 입력 완료(값 있음) */
+.bar:focus-within,
+.filled {
+  border-width: 2px;
+}
+
+.disabled,
+.disabled:focus-within {
+  border: 1px solid var(--border-neutral-primary);
+}
+
+.inputWrap {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--spacing-scale-05);
+  min-width: 0;
+  cursor: text;
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  color: var(--icon-neutral-secondary);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+}
+.input::placeholder {
+  color: var(--foreground-neutral-tertiary);
+}
+.input:focus-visible {
+  box-shadow: none;
+}
+.input:disabled {
+  color: var(--foreground-neutral-tertiary);
+}
+/* 브라우저 기본 검색 지우기 버튼 제거 */
+.input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}

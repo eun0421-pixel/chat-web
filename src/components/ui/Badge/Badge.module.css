@@ -1,0 +1,17 @@
+.badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px var(--spacing-scale-10);
+  border-radius: var(--radius-control-full);
+  white-space: nowrap;
+}
+
+.brand {
+  background: var(--surface-brand-primary);
+  color: var(--foreground-neutral-inverse);
+}
+
+.neutral {
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-secondary);
+}

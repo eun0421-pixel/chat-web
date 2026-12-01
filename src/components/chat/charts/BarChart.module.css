@@ -1,0 +1,96 @@
+/*
+ * Figma 22:949 — 688×172 (카드 안쪽 680 + 오른쪽 8px 패딩 영역까지)
+ * 0 기준선 y142 → 하단에서 30px. 슬롯 = (폭 - 40) / 개수 (= 108)
+ */
+/* 좁은 화면: 슬롯 최소 38px 확보 후 가로 스크롤 (rules 03 §3) */
+.scroller {
+  margin-right: -8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.chart {
+  --baseline: 30px;
+  --slot-min: 38px;
+  position: relative;
+  height: 172px;
+  min-width: calc(40px + var(--count) * var(--slot-min));
+}
+
+.tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--baseline) + var(--y));
+  height: 1px;
+}
+.grid {
+  position: absolute;
+  left: 40px;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--chart-grid);
+}
+/* 눈금 글자: 오른쪽 끝 x32, 격자선 기준 위 9px */
+.tickLabel {
+  position: absolute;
+  left: 0;
+  width: 32px;
+  top: -9px;
+  text-align: right;
+  color: var(--foreground-neutral-tertiary);
+}
+
+.plot {
+  position: absolute;
+  inset: 0 0 0 40px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  position: relative;
+}
+
+.bar {
+  position: absolute;
+  left: 50%;
+  bottom: var(--baseline);
+  width: min(40px, 80%);
+  height: var(--h);
+  transform: translateX(-50%);
+  border-radius: 4px 4px 0 0;
+  background: var(--chart-base);
+}
+.barStrong {
+  background: var(--chart-highlight);
+}
+
+/* 값: 막대 위 2px (Figma: 막대 top − 20, 글자 높이 18) */
+.value {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--baseline) + var(--h) + 2px);
+  text-align: center;
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+.valueStrong {
+  color: var(--foreground-neutral-primary);
+}
+
+/* 월: y148 */
+.label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 148px;
+  text-align: center;
+  color: var(--foreground-neutral-tertiary);
+}

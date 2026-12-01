@@ -1,0 +1,146 @@
+/*
+ * 디자인 토큰 — 기준 문서: docs/rules/01-design-tokens.md
+ * 출처: Figma [Figma 파일] Variables (2026-12-01)
+ * 다크 모드는 아래 :root[data-theme='dark'] 블록에서 같은 이름의 색만 재정의한다.
+ */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surface */
+  --surface-neutral-primary: #f4f6f9;
+  --surface-neutral-secondary: #ffffff;
+  --surface-neutral-tertiary: #f1f4f8;
+  --surface-neutral-strong: #6a6e72;
+  --surface-neutral-inverse: #1a1a1a;
+  --surface-neutral-strong-inverse: #2b3444; /* Figma 13:811 — 토글 Dark 트랙 */
+  --surface-brand-primary: #5b3fe8;
+  --surface-success-primary: #2e7d51;
+
+  /* Foreground */
+  --foreground-neutral-primary: #1c1c1c;
+  --foreground-neutral-secondary: #6a6e72;
+  --foreground-neutral-tertiary: #a2a4a7;
+  --foreground-neutral-inverse: #ffffff;
+
+  /* Border */
+  --border-neutral-primary: #dae3ef;
+  --border-neutral-secondary: #eaeaea;
+  --border-neutral-strong: #c2cddd;
+
+  /* Icon */
+  --icon-neutral-secondary: #6a6e72;
+  --icon-neutral-tertiary: #a2a4a7;
+  --icon-neutral-inverse: #ffffff;
+  --icon-neutral-on-strong: #f1f4f8;
+
+  /* Gradation */
+  --foreground-primary-gradation-highlight-from: #a13d99;
+  --foreground-primary-gradation-highlight-to: #7042db;
+  --foreground-primary-gradation-heading-from: #121212;
+  --foreground-primary-gradation-heading-via: #241c52;
+  --foreground-primary-gradation-heading-to: #5733eb;
+  --gradient-highlight: linear-gradient(
+    90deg,
+    var(--foreground-primary-gradation-highlight-from),
+    var(--foreground-primary-gradation-highlight-to)
+  );
+  --gradient-heading: linear-gradient(
+    90deg,
+    var(--foreground-primary-gradation-heading-from),
+    var(--foreground-primary-gradation-heading-via) 50%,
+    var(--foreground-primary-gradation-heading-to)
+  );
+
+  /* [보조] 상태 */
+  --focus-ring: 0 0 0 2px var(--surface-brand-primary);
+
+  /* [보조] Chart — Figma 22:938~22:1026 실측, 모두 기존 토큰 참조 */
+  --chart-highlight: var(--surface-brand-primary);
+  --chart-base: var(--border-neutral-strong);
+  --chart-grid: var(--border-neutral-secondary);
+  --chart-track: var(--surface-neutral-tertiary);
+  --chart-limit: var(--foreground-neutral-tertiary);
+  --chart-series-1: var(--surface-brand-primary); /* #5b3fe8 */
+  --chart-series-2: var(--foreground-primary-gradation-heading-via); /* #241c52 */
+  --chart-series-3: var(--foreground-primary-gradation-highlight-from); /* #a13d99 */
+  --chart-series-4: var(--surface-neutral-tertiary); /* #f1f4f8 */
+
+  /* Spacing */
+  --spacing-scale-05: 5px;
+  --spacing-scale-10: 10px;
+  --spacing-scale-15: 15px;
+  --spacing-scale-20: 20px;
+  --spacing-scale-25: 25px;
+  /* [보조] Figma raw 값 */
+  --spacing-extra-08: 8px;
+  --spacing-extra-12: 12px;
+  --spacing-extra-16: 16px;
+
+  /* Radius */
+  --radius-container-medium: 12px;
+  --radius-control-large: 14px;
+  --radius-control-full: 9999px;
+
+  /* Effect */
+  --elevation-raised-small: 0 1px 3px #00000038;
+
+  /* Typography */
+  --font-family-base: 'Asta Sans', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui,
+    sans-serif;
+
+  /* [보조] Motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* [보조] Layout */
+  --sidebar-width: 76px;
+  --content-max-width: 756px;
+}
+
+/*
+ * 다크 모드 — docs/rules/01-design-tokens.md §1 "다크" 열 (2026-12-01 계획안 승인)
+ * 색 관련 변수만 재정의한다. 그라데이션·차트·포커스 링은 위 구성 변수를 참조하므로 자동으로 따라간다.
+ * inverse 계열 아이콘/글자는 브랜드 면 위에서도 쓰이므로 뒤집지 않는다.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surface */
+  --surface-neutral-primary: #0f1115;
+  --surface-neutral-secondary: #181b21;
+  --surface-neutral-tertiary: #222630;
+  --surface-neutral-strong: #5b6068;
+  --surface-neutral-inverse: #2a2f38;
+  --surface-neutral-strong-inverse: #3b4558;
+  --surface-brand-primary: #6b52f0;
+  --surface-success-primary: #3fae73;
+
+  /* Foreground */
+  --foreground-neutral-primary: #eceef2;
+  --foreground-neutral-secondary: #a3a8b0;
+  --foreground-neutral-tertiary: #757b84;
+  --foreground-neutral-inverse: #ffffff;
+
+  /* Border */
+  --border-neutral-primary: #2c323c;
+  --border-neutral-secondary: #23272e;
+  --border-neutral-strong: #3a4150;
+
+  /* Icon */
+  --icon-neutral-secondary: #a3a8b0;
+  --icon-neutral-tertiary: #757b84;
+  --icon-neutral-inverse: #ffffff;
+  --icon-neutral-on-strong: #f1f4f8;
+
+  /* Gradation */
+  --foreground-primary-gradation-highlight-from: #d77fcc;
+  --foreground-primary-gradation-highlight-to: #a690ff;
+  --foreground-primary-gradation-heading-from: #f4f6f9;
+  --foreground-primary-gradation-heading-via: #c9c0ff;
+  --foreground-primary-gradation-heading-to: #a08bff;
+
+  /* Effect */
+  --elevation-raised-small: 0 1px 3px #00000099;
+}

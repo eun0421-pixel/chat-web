@@ -1,0 +1,53 @@
+/* Figma 22:1008 — 200×96 고정 */
+.chart {
+  position: relative;
+  width: 200px;
+  height: 96px;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/* Figma: 한도 라벨 y −12 (차트 상자 위로 걸침) */
+.limitLabel {
+  position: absolute;
+  left: 0;
+  top: -12px;
+  color: var(--foreground-neutral-tertiary);
+  white-space: nowrap;
+}
+
+.limit {
+  stroke: var(--chart-limit);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.axis {
+  fill: var(--chart-grid);
+}
+
+.line {
+  fill: none;
+  stroke: var(--chart-highlight);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.point {
+  fill: var(--chart-highlight);
+}
+
+/* 주차 라벨: y80, 점 x 기준 가운데 (폭 40) */
+.xLabel {
+  position: absolute;
+  top: 80px;
+  width: 40px;
+  margin-left: -20px;
+  text-align: center;
+  color: var(--foreground-neutral-tertiary);
+}

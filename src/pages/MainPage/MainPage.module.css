@@ -1,0 +1,62 @@
+/*
+ * 페이지 섹션 간격 — Figma raw 값 (docs/rules/01-design-tokens.md §3)
+ * 13:549 Prompt Cards pt 26 / 13:555 Refresh pt 18 / 13:557 Input pt 34
+ * 13:559 Disclaimer: 콘텐츠 하단(735) → 790 = 55
+ * 세로 위치: 콘텐츠 top 245 / 1024 ≈ 세로 중앙보다 약간 아래 → padding-top 30 보정
+ */
+.page {
+  --section-gap-cards: 26px;
+  --section-gap-refresh: 18px;
+  --section-gap-input: 34px;
+  --section-gap-disclaimer: 55px;
+  --page-offset-top: 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(72px + var(--page-offset-top)) var(--spacing-scale-25) 72px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--content-max-width);
+}
+
+.cards {
+  padding-top: var(--section-gap-cards);
+}
+
+.refresh {
+  padding-top: var(--section-gap-refresh);
+}
+
+.input {
+  padding-top: var(--section-gap-input);
+}
+
+.disclaimer {
+  margin-top: var(--section-gap-disclaimer);
+}
+
+/* Tablet 768–1023: 좌우 24 (카드 2열은 CardGrid 가 처리) */
+@media (max-width: 1023px) {
+  .page {
+    padding-inline: 24px;
+  }
+}
+
+/* Mobile < 768: 좌우 16, 세로 중앙 정렬 해제 */
+@media (max-width: 767px) {
+  .page {
+    justify-content: flex-start;
+    padding: 72px 16px 24px;
+  }
+  .disclaimer {
+    margin-top: var(--spacing-scale-25);
+  }
+}

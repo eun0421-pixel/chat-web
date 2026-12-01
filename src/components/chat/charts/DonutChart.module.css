@@ -1,0 +1,57 @@
+/* Figma 22:985 — 200×96 (카드 안쪽 197 보다 넓어 패딩 영역까지 사용 — Figma 동일) */
+.chart {
+  position: relative;
+  width: 200px;
+  height: 96px;
+}
+
+.donut {
+  position: absolute;
+  left: 0;
+  top: 4px;
+}
+
+/* 중앙 비율: 도넛 폭 88 가운데, y39 */
+.center {
+  position: absolute;
+  left: 0;
+  top: 39px;
+  width: 88px;
+  text-align: center;
+  color: var(--foreground-neutral-primary);
+}
+
+/* 범례: x100~200, 첫 행 y10, 행 간격 20 */
+.legend {
+  position: absolute;
+  left: 100px;
+  right: 0;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  height: 18px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  margin-right: 6px;
+  border-radius: var(--radius-control-full);
+}
+.name {
+  flex: 1;
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+.value {
+  color: var(--foreground-neutral-primary);
+  text-align: right;
+}

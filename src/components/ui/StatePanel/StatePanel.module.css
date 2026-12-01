@@ -1,0 +1,41 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  width: 100%;
+  padding: var(--spacing-scale-25);
+  text-align: center;
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control-full);
+  background: var(--surface-neutral-tertiary);
+  color: var(--icon-neutral-secondary);
+}
+
+.title {
+  color: var(--foreground-neutral-primary);
+}
+
+.description {
+  color: var(--foreground-neutral-secondary);
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-scale-10);
+  padding-top: var(--spacing-scale-05);
+}

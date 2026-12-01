@@ -1,0 +1,42 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 0;
+  height: 112px;
+  padding: var(--spacing-scale-15);
+  text-align: left;
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+}
+
+.text {
+  color: var(--foreground-neutral-secondary);
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--icon-neutral-secondary);
+}
+
+.card:hover:not(:disabled) {
+  border-color: var(--border-neutral-strong);
+}
+.card:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.card:disabled .text {
+  color: var(--foreground-neutral-tertiary);
+}
+.card:disabled .icon {
+  color: var(--icon-neutral-tertiary);
+}

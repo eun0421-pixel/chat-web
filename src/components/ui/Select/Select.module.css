@@ -1,0 +1,29 @@
+.root {
+  position: relative;
+  display: inline-flex;
+}
+
+.placeholder {
+  color: var(--foreground-neutral-tertiary);
+}
+
+/* Field/Select (13:817): 반경 control-large, Disabled 시 1px 테두리 */
+.root .field {
+  border-radius: var(--radius-control-large);
+}
+.root .field:disabled {
+  border: 1px solid var(--border-neutral-secondary);
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + var(--spacing-scale-05));
+  z-index: 10;
+  box-shadow: var(--elevation-raised-small);
+}
+.alignEnd {
+  right: 0;
+}
+.alignStart {
+  left: 0;
+}

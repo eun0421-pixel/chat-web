@@ -1,0 +1,50 @@
+/* Figma 22:1026 — 200×96, 행 24 (글자 y 4/28/52/76) */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 200px;
+  height: 96px;
+  margin: 0;
+  padding: 4px 0 0;
+  list-style: none;
+}
+
+/* 라벨 40 · 간격 6 · 트랙(114) · 간격 2 · 값 38  (x 0 / 46–160 / 162–200) */
+.row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 38px;
+  align-items: center;
+  height: 18px;
+}
+
+.label {
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  height: 8px;
+  margin: 0 2px 0 6px;
+  border-radius: var(--radius-control-full);
+  background: var(--chart-track);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w);
+  border-radius: var(--radius-control-full);
+  background: var(--chart-base);
+}
+.barStrong {
+  background: var(--chart-highlight);
+}
+
+.value {
+  color: var(--foreground-neutral-primary);
+  text-align: right;
+}

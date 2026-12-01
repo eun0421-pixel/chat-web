@@ -1,0 +1,16 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 120px var(--spacing-scale-25) 0;
+}
+
+.text {
+  color: var(--foreground-neutral-secondary);
+}
+
+.question {
+  color: var(--foreground-neutral-primary);
+}

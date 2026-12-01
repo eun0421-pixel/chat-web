@@ -1,0 +1,32 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.greetingLine {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  white-space: nowrap;
+}
+.greeting {
+  color: var(--foreground-neutral-primary);
+}
+
+/* 그라데이션이 글자 폭에 맞게 걸리도록 inline 크기 */
+.mainLine {
+  display: inline-block;
+}
+
+/* Figma Subtext: 상단 16 */
+.subtitle {
+  padding-top: var(--spacing-extra-16);
+  color: var(--foreground-neutral-tertiary);
+  white-space: pre-line;
+}

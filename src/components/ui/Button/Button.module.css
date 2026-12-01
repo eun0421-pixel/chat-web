@@ -1,0 +1,109 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-scale-05);
+  padding: 0 var(--spacing-scale-10);
+  /* Figma: 테두리는 Outlined 에만 있음 (다른 타입에 투명 테두리를 두면 폭이 2px 커짐) */
+  border: 0;
+  border-radius: var(--radius-control-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    filter var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+}
+
+.md {
+  height: 32px;
+}
+.sm {
+  height: 28px;
+}
+.iconOnly {
+  padding: 0;
+}
+.iconOnly.md {
+  width: 32px;
+}
+.iconOnly.sm {
+  width: 28px;
+}
+
+/* Variants — Default */
+.main {
+  background: var(--surface-brand-primary);
+  color: var(--foreground-neutral-inverse);
+}
+.alternative {
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-secondary);
+}
+.outlined {
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  color: var(--foreground-neutral-secondary);
+}
+.ghost {
+  background: transparent;
+  color: var(--foreground-neutral-secondary);
+}
+
+/* Hover / Pressed — docs/rules/02-components.md 임시 공통 규칙 */
+.main:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+.alternative:hover:not(:disabled),
+.outlined:hover:not(:disabled),
+.ghost:hover:not(:disabled) {
+  background: var(--surface-neutral-tertiary);
+}
+.outlined:hover:not(:disabled) {
+  border-color: var(--border-neutral-strong);
+}
+.alternative:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/*
+ * Mobile 터치 영역 (docs/rules/03-layout-responsive.md §4)
+ * 보이는 크기는 Figma 그대로 두고, 보이지 않는 히트 영역만 확장한다.
+ * 텍스트 버튼 S(28) → 36, 아이콘 전용 → 40
+ */
+@media (max-width: 767px) {
+  .button {
+    position: relative;
+  }
+  .sm::after,
+  .iconOnly::after {
+    content: '';
+    position: absolute;
+  }
+  .sm::after {
+    inset: -4px 0;
+  }
+  .iconOnly.sm::after {
+    inset: -6px;
+  }
+  .iconOnly.md::after {
+    inset: -4px;
+  }
+}
+
+/* Disabled — Figma variant 값 */
+.button:disabled {
+  color: var(--foreground-neutral-tertiary);
+}
+.main:disabled,
+.alternative:disabled {
+  background: var(--surface-neutral-primary);
+}
+.outlined:disabled {
+  background: var(--surface-neutral-primary);
+  border-color: var(--border-neutral-secondary);
+}

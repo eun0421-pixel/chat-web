@@ -1,0 +1,16 @@
+.row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Figma: tertiary 배경, 패딩 10·15, 반경 12 */
+.bubble {
+  max-width: 85%;
+  padding: var(--spacing-scale-10) var(--spacing-scale-15);
+  border-radius: var(--radius-container-medium);
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-primary);
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
